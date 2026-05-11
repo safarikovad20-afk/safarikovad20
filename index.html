@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+			<div class="logo">DŠ</div>
+            <ul class="nav-links">
+                <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                <li><a onclick="showPage('about')" id="nav-about">O mně</a></li>
+                <li><a onclick="showPage('interests')" id="nav-interests">Zájmy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="page-section active">
+        <div class="container">
+            <div class="home-grid">
+                <div class="hero-text">
+                    <h1>Denisa Šafaříková</h1>
+                </div>
+                <div class="image-wrapper">
+                    <div class="image-placeholder">
+                        <img src="images/fotka.jpg" alt="moje fotka přírody">
+                    </div>
+                    <div class="decorative-frame"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="page-section">
+        <div class="container">
+            <div class="about-content">
+                <h2>O mně</h2>
+                <p>Již šestým rokem studuji na Gymnáziu Židlochovice. Po dokončení gymnázia plánuji jít na vysokou školu, kde bych se ráda věnovala matematice nebo biologii. Svůj volný čas trávím s rodinou a přáteli, hraním na saxofon nebo dělám některý ze svých dalších koníčků.</p>
+                
+                <div class="contact-info">
+                    <h3>Kontakt</h3>
+                    <div class="contact-links">
+                        <a href="mailto:safarikova.d20@zak.gymnzidlo.cz"><i class="fa-regular fa-envelope"></i> safarikova.d20@zak.gymnzidlo.cz</a>
+                        <a href="tel:+420776371395" target="_blank"><i class="fa-solid fa-phone"></i> +420 776 371 395</a>
+                        <a href="https://instagram.com/safarikova.d/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="interests" class="page-section">
+    <div class="container">
+        <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem;">Co mě baví</h2>
+        <div class="interests-grid">
+            <div class="interest-item" onclick="openMusicModal()">
+                <i class="fa-solid fa-music"></i>
+                <h3>Hudba</h3>
+                <p>Poslouchám různé hudební žánry, ale nejraději mám rock a pop. Klikni pro mé top 3 interprety!</p>
+            </div>
+
+            <div class="interest-item" onclick="openModal('Cestování', 'Ráda objevuji nová místa nejen po České republice. Ze zahraničních destinací mám nejvíce procestovanou Skandinávii: <ul><li>Dánsko</li><li>Finsko</li><li>Švédsko</li></ul>Letos mě čeká Norsko!')">
+				<i class="fa-solid fa-plane"></i>
+                <h3>Cestování</h3>
+                <p>Miluji objevování nových míst. Klikni pro více!</p>
+            </div>
+
+            <div class="interest-item" onclick="openFilmModal()">
+                <i class="fa-solid fa-clapperboard"></i>
+                <h3>Film</h3>
+                <p>Dobrý film a miska popcronu je pro mě ideálně strávený páteční večer. Klikni pro mé top 3 filmy! </p>
+            </div>
+
+            <div class="interest-item" onclick="openModal('Knihy', 'Nejčastěji čtu fantasy, ale ráda si přečtu i detektivku nebo sci-fi. Nedávno jsem si zamilovala knihu Šest vran od autorky Leigh Bardugo.')">
+                <i class="fa-solid fa-book"></i>
+                <h3>Knihy</h3>
+                <p>Nejen fantasy. Klikni pro více!</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="interest-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" onclick="closeModal()">&times;</span>
+        <h2 id="modal-title"></h2>
+        <div id="modal-body"></div> </div>
+</div>
+
+    <script>
+    function showPage(pageId) {
+        // Skrytí všech sekcí
+        document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+        // Deaktivace menu
+        document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+
+        // Aktivace vybrané
+        document.getElementById(pageId).classList.add('active');
+        document.getElementById('nav-' + pageId).classList.add('active');
+		window.scrollTo(0, 0);
+    }
+
+    function openModal(title, text) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-body').innerHTML = `<div style="font-size: 1.2rem; line-height: 1.6;">${text}</div>`;
+        document.getElementById('interest-modal').style.display = 'flex';
+    }
+
+    function openMusicModal() {
+        document.getElementById('modal-title').innerText = "Moje hudební TOP 3";
+        const content = `
+            <div class="podium-container">
+                <div class="podium-step silver"><div class="item-poster"><img src="images/rihanna.jpg" alt="Rihanna"></div><div class="rank">2</div><h3>Rihanna</h3></div>
+                <div class="podium-step gold"><div class="item-poster"><img src="images/fleetwood.jpg" alt="Fleetwood Mac"></div><div class="rank">1</div><h3>Fleetwood Mac</h3></div>
+                <div class="podium-step bronze"><div class="item-poster"><img src="images/ABBA.jpg" alt="ABBA"></div><div class="rank">3</div><h3>ABBA</h3></div>
+            </div>
+        `;
+        document.getElementById('modal-body').innerHTML = content;
+        document.getElementById('interest-modal').style.display = 'flex';
+    }
+
+    function openFilmModal() {
+        document.getElementById('modal-title').innerText = "Moje filmová TOP 3";
+        const content = `
+            <div class="podium-container">
+                <div class="podium-step silver"><div class="item-poster"><img src="images/hrisny.jpg" alt="plakát filmu Hříšný tanec"></div><div class="rank">2</div><h3>Hříšný tanec</h3></div>
+                <div class="podium-step gold"><div class="item-poster"><img src="images/strazci.jpg" alt="plakát filmu Strážci Galaxie VOL 2."></div><div class="rank">1</div><h3>Strážci Galaxie Vol. 2 </h3></div>
+                <div class="podium-step bronze"><div class="item-poster"><img src="images/madmax.jpg" alt="plakát filmu Šílený Max: Zběsilá cesta"></div><div class="rank">3</div><h3>Šílený Max: Zběsilá cesta</h3></div>
+            </div>
+        `;
+        document.getElementById('modal-body').innerHTML = content;
+        document.getElementById('interest-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('interest-modal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('interest-modal');
+        if (event.target == modal) {
+            closeModal();
+        }
+    }
+</script>
+
+</body>
+</html>
